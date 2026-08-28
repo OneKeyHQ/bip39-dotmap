@@ -1,6 +1,6 @@
 # bip39-dotmap
 
-WARNING!!! Please do not conflate what is below with the actual BIP39 implementation. Refer to the warning.md file in this repository for more details.
+**WARNING!!! Please do not conflate what is below with the actual BIP39 implementation. Refer to the warning.md file in this repository for more details.**
 
 Turn BIP39 words into dotmap. Use 12 dots per word to record your mnemonic phrase.
 
