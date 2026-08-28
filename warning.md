@@ -21,19 +21,27 @@
 13) The final step with those 132 bits or 264 bits is to split them into 12 pieces for 12 words or 24 pieces for 24 words. The point is that at the end, you should have different pieces (words) where each chunks is 11 bits. Each 11 bit is a word. For visual example in binary.
 
     WORD_CHUNKS = ○○●,●○●●,●○○● | ●○●,○○●●,●●●○
+
     The end result from our visual demonstration is 2 words.
 
 With these 11 bits, we have 2048 combinations, and that's how we get 2048 words. BUT, and listen carefully, the first word in this bip39 wordlist is "abandon", but that is represented as:
+
 | ○○○ | ○○○○ | ○○○○ |
+
 The first number in any list in computer coding is always 0, not 1. In this bip39-dotmap, the first number is:
+
 | ○○○○ | ○○○○ | ○○○● |
 
 So we have an 'off by one' issue. So just be aware that what you punch in the holes of your plate does NOT correspond to the actual binary of your word. The word on your seed might be "ability" but on this dotmap, it would be "abandon". It's called an 'off by one' error.
 
 So looking at the two words we demonstrated above, what it actually is would be:
+
 ○○●,●○●●,●○○● | ●○●,○○●●,●●●○
+
       441     |    1342        <= The Binary number is correct
+
       damp    |  pond          <= The word it should be in BIP39 should be these given that the first word is 0
+
       damage |  police         <= These are the words it turns out to be if you don't factor in that the first word is the "0" entry in an array.
       
 All of this explanation is to clarify that you should NOT conflate what's going on in this dotmap with what actually happens when generating a seed. Using the seed plate and the map is totally fine as a backup, but don't use it beyond that.
